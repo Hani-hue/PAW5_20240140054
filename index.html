@@ -1,56 +1,75 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asisten Caption UMKM</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Etalase — Katalog Produk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div>
-      <p class="eyebrow">Pertemuan 5 · JavaScript DOM</p>
-      <h1>Asisten Caption UMKM</h1>
-      <p>Buat rancangan caption promosi sederhana dari data produk.</p>
+
+  <header class="shopfront">
+    <div class="shopfront__inner">
+      <div class="brand">
+        <span class="brand__mark">Et.</span>
+        <div>
+          <h1>Etalase</h1>
+          <p class="brand__tag">jendela belanja</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="16.2" y1="16.2" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Cari produk… misal: phone, shoes, lipstick" />
+        </div>
+
+        <select id="categorySelect" aria-label="Filter kategori">
+          <option value="">Semua kategori</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Urutkan">
+          <option value="default">Urutan bawaan</option>
+          <option value="price-asc">Harga: rendah → tinggi</option>
+          <option value="price-desc">Harga: tinggi → rendah</option>
+          <option value="rating-desc">Rating tertinggi</option>
+        </select>
+      </div>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="panel" aria-labelledby="judul-form">
-      <h2 id="judul-form">Data Produk</h2>
-      <form id="captionForm" novalidate>
-        <div class="field">
-          <label for="namaProduk">Nama produk</label>
-          <input id="namaProduk" name="namaProduk" type="text" placeholder="Contoh: Brownies Cokelat" />
-          <small class="error" id="errorNama"></small>
-        </div>
+  <main class="floor">
+    <div class="floor__bar">
+      <p id="resultCount" class="result-count">Memuat etalase…</p>
+    </div>
 
-        <div class="field">
-          <label for="keunggulan">Keunggulan produk</label>
-          <textarea id="keunggulan" name="keunggulan" rows="4" placeholder="Contoh: lembut, tidak terlalu manis, cocok untuk oleh-oleh"></textarea>
-          <small class="error" id="errorKeunggulan"></small>
-        </div>
-
-        <div class="field">
-          <label for="platform">Platform promosi</label>
-          <select id="platform" name="platform">
-            <option value="Instagram">Instagram</option>
-            <option value="WhatsApp">WhatsApp</option>
-            <option value="Marketplace">Marketplace</option>
-          </select>
-        </div>
-
-        <button type="submit">Buat Caption</button>
-      </form>
+    <section id="skeletonGrid" class="grid" aria-hidden="true">
+      <!-- skeleton cards injected by JS -->
     </section>
 
-    <section class="panel result" aria-labelledby="judul-hasil">
-      <h2 id="judul-hasil">Preview Caption</h2>
-      <p id="status" class="muted">Isi form, lalu klik tombol untuk membuat caption.</p>
-      <article id="captionOutput" class="caption-card" hidden></article>
-      <button id="loadExample" class="secondary" type="button">Ambil Contoh Produk</button>
+    <section id="errorState" class="error-state" hidden>
+      <p class="error-state__title">Etalase gagal dibuka</p>
+      <p class="error-state__desc" id="errorMessage">Terjadi masalah saat mengambil data dari server.</p>
+      <button id="retryBtn" type="button">Coba lagi</button>
     </section>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <p class="empty-state__title">Tidak ada produk yang cocok</p>
+      <p class="empty-state__desc">Coba ubah kata kunci pencarian atau kategori.</p>
+    </section>
+
+    <section id="productGrid" class="grid" hidden></section>
   </main>
+
+  <footer class="site-footer">
+    <p>Dibuat dengan HTML, CSS, dan JavaScript native</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
